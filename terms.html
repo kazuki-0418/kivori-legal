@@ -102,7 +102,10 @@
   try { stored = localStorage.getItem(KEY); } catch (e) {}
   var initial = supported.indexOf(stored) >= 0
     ? stored
-    : ((navigator.language || 'ja').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en');
+    // Falls back to English, not Japanese: the App Store listing's primary
+    // language is English (U.S.), so an App Review session that arrives with
+    // no navigator.language must not land on the Japanese copy.
+    : ((navigator.language || 'en').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en');
   setLang(initial);
 
   document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {

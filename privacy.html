@@ -25,11 +25,11 @@
 
   <article id="lang-ja" data-lang="ja" role="tabpanel" aria-labelledby="lang-ja-btn">
 <h1>Kivori プライバシーポリシー</h1>
-<p><em>最終更新: 2026-07-19</em></p>
+<p><em>最終更新: 2026-08-22</em></p>
 <p>Kivori は、あなたが会った人を思い出すためのプライベート CRM です。本ポリシーでは、当社がどのデータを保持し、なぜ保持し、どのように削除できるかを説明します。</p>
 <p>問い合わせ先: <a href="mailto:privacy@kazuki-jo.com">privacy@kazuki-jo.com</a></p>
 <h2>1. 保存するデータ</h2>
-<p>Kivori をご利用いただくと、アプリのログイン画面に表示されるリージョンの Supabase サーバー上に以下のデータを保存します。</p>
+<p>Kivori をご利用いただくと、Supabase のサーバー（データベース所在地: カナダ / AWS ca-central-1・モントリオール）上に以下のデータを保存します。</p>
 <ul>
 <li><strong>識別子</strong>: 初回起動時は匿名ユーザー ID。Apple / Google のサインインを行うと、OAuth 連携された ID に昇格します。</li>
 <li><strong>記録した人物</strong>: 入力した名前、会った場所、日付、短い「関係メモ」、および音声メモから AI 抽出した「メモリ」「次に聞くこと」の各行が含まれます。</li>
@@ -48,6 +48,9 @@
 <li><strong>通信の暗号化</strong>: すべての読み書きは HTTPS を利用します。</li>
 <li><strong>AI 処理</strong>: 文字起こしは Supabase から言語モデル (Google Vertex AI / Gemini) に送信され、構造化された「メモリ」「次に聞くこと」を抽出します。モデルの学習には利用されません。</li>
 <li><strong>削除</strong>: アプリ内から人物を削除できます。ソフト削除が即時に反映され、30 日以内に完全に削除されます。</li>
+<li><strong>処理の根拠</strong>: 記録された第三者の情報は、あなたがご自身の人間関係を思い出すという目的のため、当社の正当な利益に基づいて処理します（GDPR 第6条1項(f)）。</li>
+<li><strong>保存場所と国外への送信</strong>: データベースは Supabase のカナダ リージョン（AWS ca-central-1・モントリオール）にあります。AI 処理を行う Google Vertex AI は米国（アイオワ / us-central1）にあるため、文字起こしテキストは米国へ送信されます。米国の個人情報保護制度は日本や EU と同一ではないため、Google Cloud の Cloud Data Processing Addendum に基づく保護措置を講じています。</li>
+<li><strong>記録された方からのご請求</strong>: Kivori にご自身の情報が記録されているとお考えの方は privacy@kazuki-jo.com までご連絡ください。開示および削除のご請求に対応します。</li>
 </ul>
 <h2>3. 分析とクラッシュレポート</h2>
 <p>アプリが役に立っているかを把握するため、PostHog により PII を含まない少数のイベントを収集します。</p>
@@ -76,11 +79,11 @@
 
   <article id="lang-en" data-lang="en" role="tabpanel" aria-labelledby="lang-en-btn">
 <h1>Kivori Privacy Policy</h1>
-<p><em>Last updated: 2026-07-19</em></p>
+<p><em>Last updated: 2026-08-22</em></p>
 <p>Kivori is a private CRM: a place to remember the people you meet. This policy describes what data we hold, why, and how you can remove it.</p>
 <p>Contact: <a href="mailto:privacy@kazuki-jo.com">privacy@kazuki-jo.com</a></p>
 <h2>1. What we store</h2>
-<p>When you use Kivori, we store the following on Supabase servers hosted in the region shown on your app&#39;s login screen:</p>
+<p>When you use Kivori, we store the following on Supabase servers located in Canada (AWS ca-central-1, Montréal):</p>
 <ul>
 <li><strong>Your identifiers</strong>: an anonymous user id at first launch, upgraded (via Sign in with Apple or Google) to an OAuth-linked identity if you choose.</li>
 <li><strong>The people you record</strong>: each row contains the name you typed, the place you met, the date of the meeting, a short &quot;connection note&quot;, and any memories or follow-up questions that the AI extraction produced from your voice memo.</li>
@@ -99,6 +102,9 @@
 <li><strong>Encryption in transit</strong>: all reads and writes use HTTPS.</li>
 <li><strong>AI processing</strong>: the transcript is sent from Supabase to a language model (Google Vertex AI / Gemini) to extract structured memories and follow-up questions. It is not used to train the model.</li>
 <li><strong>Deletion</strong>: you can delete a person from the app; the record is soft-deleted immediately and removed permanently within 30 days.</li>
+<li><strong>Legal basis</strong>: information about third parties is processed on the basis of our legitimate interest in helping you remember your own relationships (GDPR Art. 6(1)(f)).</li>
+<li><strong>Where the data is held, and transfers abroad</strong>: the database is hosted in Canada (AWS ca-central-1, Montréal). The AI processing runs on Google Vertex AI in the United States (Iowa / us-central1), so transcripts are transferred to the US. US data protection law is not identical to that of Japan or the EU, so the transfer is covered by the Google Cloud Data Processing Addendum.</li>
+<li><strong>If you are one of the people recorded</strong>: contact privacy@kazuki-jo.com and we will handle your access or deletion request.</li>
 </ul>
 <h2>3. Analytics and crash reporting</h2>
 <p>To understand whether the app is useful, we track a small, PII-free set of events with PostHog:</p>
@@ -134,7 +140,10 @@
   try { stored = localStorage.getItem(KEY); } catch (e) {}
   var initial = supported.indexOf(stored) >= 0
     ? stored
-    : ((navigator.language || 'ja').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en');
+    // Falls back to English, not Japanese: the App Store listing's primary
+    // language is English (U.S.), so an App Review session that arrives with
+    // no navigator.language must not land on the Japanese copy.
+    : ((navigator.language || 'en').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en');
   setLang(initial);
 
   document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
